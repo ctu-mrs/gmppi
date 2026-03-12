@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<package format="2">
+
+  <name>gmppi_controller</name>
+  <version>1.0.0</version>
+  <description>The gmppi_controller package</description>
+
+  <author email="pochopav@student.cvut.cz">Pavel Pochobradsky</author>
+  <maintainer email="pochopav@student.cvut.cz">Pavel Pochobradsky</maintainer>
+
+  <license>BSD 3-Clause</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <depend>cmake_modules</depend>
+  <depend>roscpp</depend>
+  <depend>rospy</depend>
+  <depend>pluginlib</depend>
+  <depend>geometry_msgs</depend>
+
+  <depend>mrs_uav_managers</depend>
+  <depend>mrs_msgs</depend>
+  <depend>mrs_lib</depend>
+
+  <export>
+    <mrs_uav_managers plugin="${prefix}/plugins.xml" />
+  </export>
+
+</package>

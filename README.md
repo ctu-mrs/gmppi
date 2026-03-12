@@ -13,24 +13,46 @@
                 <br>
             </h8>
         </p>
-        <a href='https://arxiv.org/abs/2510.12924'><img src='.misc/arXiv-gmppi.svg' alt='arxiv'></a>
+        <a href='https://ieeexplore.ieee.org/abstract/document/11417433'><img src='.misc/arXiv-gmppi.svg' alt='arxiv'></a>
         <a href='https://youtu.be/HEo4MQNX6xc?si=cxWlYuL3HKGSVCiY'><img src='.misc/youtube.svg' alt='arxiv'></a>
     <br>
     <br>
 </div>
 
-# The code is going to be released after the paper is published!
+This repository contains the open-source implementation of our paper titled 'Geometric Model Predictive Path Integral for Agile UAV Control with Online Collision Avoidance'.
 
 ## Paper and Citation 
 
 If you use this work in your research to build on it, or for comparison, or if you find it useful, please consider citing the following paper:
+
 ``` bibtex
-@article{pochobradsky2025geometric,
-  title={Geometric Model Predictive Path Integral for Agile UAV Control with Online Collision Avoidance},
+@article{pochobradsky2026geometric,
+  title={Geometric model predictive path integral for agile uav control with online collision avoidance},
   author={Pochobradsk{\`y}, Pavel and Proch{\'a}zka, Ond{\v{r}}ej and P{\v{e}}ni{\v{c}}ka, Robert and Von{\'a}sek, Vojt{\v{e}}ch and Saska, Martin},
-  journal={arXiv preprint arXiv:2510.12924},
-  year={2025}
+  journal={IEEE Robotics and Automation Letters},
+  year={2026},
+  publisher={IEEE}
 }
 ```
-(Click for video demo)
+
 [![Video Demo](.misc/gmppi-ytb-thumbnail.png)](https://youtu.be/HEo4MQNX6xc?si=cxWlYuL3HKGSVCiY)
+
+## Installation and Usage
+
+For installation instructions, please choose the guide that best suits your setup from the `installation` folder:
+
+### Apptainer
+
+Please follow the instructions in the [Apptainer installation guide](installation/apptainer/README.md).
+
+### Docker
+
+We also provide a Dockerfile to build a Docker image with all the dependencies installed and the simulation ready to run.
+
+- For more details on how to build and run the Docker image, please follow the instructions in the [Docker installation guide](installation/docker/README.md).
+
+**Please write to us if you face any issues.**
+
+## Contact
+
+For any questions, issues, or help, please either contact [Pavel Pochobradský](https://mrs.fel.cvut.cz/members/master-students/pavel-pochobradsky) or [Ondřej Procházka](http://mrs.fel.cvut.cz/members/phdstudents/ondrej-prochazka).

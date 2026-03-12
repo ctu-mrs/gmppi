@@ -1,0 +1,5 @@
+<library path="lib/libGMPPIController">
+  <class name="gmppi_controller/GMPPIController" type="gmppi_controller::GMPPIController" base_class_type="mrs_uav_managers::Controller">
+    <description>This is the GMPPI Controller.</description>
+  </class>
+</library>

@@ -1,0 +1,18 @@
+<launch>
+
+  <arg name="UAV_NAME" default="$(env UAV_NAME)" />
+
+  <arg name="world_file" default="$(find a300_gazebo_resources)/worlds/forest.world" />
+  
+  <arg name="frame_id" default="$(arg UAV_NAME)/world_origin" />
+
+  <group ns="$(arg UAV_NAME)">
+    <node pkg="a300_gazebo_resources" type="tree_rviz_republisher.py" name="tree_visualizer" output="screen">
+      
+      <param name="world_file" value="$(arg world_file)" />
+      <param name="frame_id" value="$(arg frame_id)" />
+      
+    </node>
+  </group>
+
+  </launch>

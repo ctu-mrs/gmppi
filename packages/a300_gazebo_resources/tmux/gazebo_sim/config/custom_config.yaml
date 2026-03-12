@@ -1,0 +1,186 @@
+mrs_uav_managers:
+
+  estimation_manager:
+
+    # loaded state estimator plugins
+    state_estimators: [
+      "gps_baro",
+      "ground_truth",
+      "rtk",
+      "passthrough"
+    ]
+
+    initial_state_estimator: "ground_truth" # will be used as the first state estimator
+    agl_height_estimator: "" # only slightly filtered height for checking min height (not used in control feedback)
+
+  uav_manager:
+
+    max_throttle:
+      enabled: false #disable failsafe landing over throttle
+
+    takeoff:
+      during_takeoff:
+        controller: "MpcController"
+        tracker: "LandoffTracker"
+
+      after_takeoff:
+        controller: "MpcController" # Starting it here crashes the core, done after takeoff with a sleep instead.
+        tracker: "MpcTracker"
+
+  control_manager:
+
+    safety:
+      tilt_limit:
+
+        eland:
+          enabled: false
+
+        disarm:
+          enabled: false
+
+      tilt_error_disarm:
+        enabled: false
+
+      yaw_error_eland:
+        enabled: false
+
+    GMPPIController:
+
+      address: "gmppi_controller/GMPPIController"
+      namespace: "gmppi_controller"
+      eland_threshold: 0.0 # [m], position error triggering eland
+      failsafe_threshold: 0.0 # [m], position error triggering failsafe land
+      odometry_innovation_threshold: 0.0 # [m], position odometry innovation threshold
+      human_switchable: true
+
+      # which outputs the controller can provide
+      outputs:
+        actuators:             false
+        control_group:         false
+        attitude_rate:         true
+        attitude:              false
+        acceleration_hdg_rate: false
+        acceleration_hdg:      false
+        velocity_hdg_rate:     false
+        velocity_hdg:          false
+        position:              false
+
+
+    # list of names of dynamically loaded controllers
+    controllers : [
+      "GMPPIController"
+    ]
+
+
+  constraint_manager:
+
+    default_constraints:
+      passthrough: "slow"
+
+    slow:
+
+      horizontal:
+        speed: 3.0
+        acceleration: 3.0
+        jerk: 40.0
+        snap: 40.0
+
+      vertical:
+
+        ascending:
+          speed: 2.0
+          acceleration: 1.0
+          jerk: 40.0
+          snap: 40.0
+
+        descending:
+          speed: 1.0
+          acceleration: 1.0
+          jerk: 40.0
+          snap: 40.0
+
+      heading:
+        speed: 1.0
+        acceleration: 1.0
+        jerk: 30.0
+        snap: 30.0
+
+      angular_speed:
+        roll: 30.0
+        pitch: 30.0
+        yaw: 10.0
+
+      tilt: 30.0 # [deg]
+
+    medium:
+
+      horizontal:
+        speed: 7.0
+        acceleration: 3.0
+        jerk: 40.0
+        snap: 40.0
+
+      vertical:
+
+        ascending:
+          speed: 2.0
+          acceleration: 1.0
+          jerk: 40.0
+          snap: 40.0
+
+        descending:
+          speed: 1.0
+          acceleration: 1.0
+          jerk: 40.0
+          snap: 40.0
+
+      heading:
+        speed: 1.0
+        acceleration: 1.0
+        jerk: 30.0
+        snap: 30.0
+
+      angular_speed:
+        roll: 30.0
+        pitch: 30.0
+        yaw: 10.0
+
+      tilt: 30.0 # [deg]
+
+    fast:
+
+      horizontal:
+        speed: 10.0
+        acceleration: 10.0
+        jerk: 120.0
+        snap: 120.0
+
+      vertical:
+
+        ascending:
+          speed: 3.0
+          acceleration: 2.0
+          jerk: 30.0
+          snap: 30.0
+
+        descending:
+          speed: 3.0
+          acceleration: 2.0
+          jerk: 30.0
+          snap: 30.0
+
+      heading:
+        speed: 4.0
+        acceleration: 4.0
+        jerk: 80.0
+        snap: 80.0
+
+      angular_speed:
+        roll: 80.0
+        pitch: 80.0
+        yaw: 40.0
+
+      tilt: 55.0 # [deg]
+
+
+

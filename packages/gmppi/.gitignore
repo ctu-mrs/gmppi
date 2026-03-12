@@ -1,0 +1,16 @@
+*.swp
+*.swo
+
+.vscode
+
+# Don't include experiment data which can be generated
+experiments_v2/results/forest2_*/*
+experiments_v2/results/trajectory*/*/*
+
+packages
+
+.gitman
+
+**/__pycache__/
+
+**/*.nsys-rep

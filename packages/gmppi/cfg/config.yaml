@@ -1,0 +1,54 @@
+# Simulation
+img_height: 720
+img_width: 1280
+cam_f_x: 924
+cam_f_y: 924
+assumed_obstacle_depth: 2.0
+obstacle_front_buffer: 0.3
+tilt_up_deg: 16
+max_depth_range: 13.0
+dt: 0.01
+seed: 42
+kpxy: 6.0
+kpz: 15.0
+kvxy: 4.0
+kvz: 8.0
+krxy: 5.0
+krz: 5.0
+K: 768
+SE3_K: 32
+REG_K: 0
+T: 30
+warm_up: false
+nx: 13
+nu: 4
+min_speed_for_heading: 0.8
+krz_deterministic: 2.0
+double_run: false
+filter_command_count: 0
+update_nominal_with_avgs: false
+inter_step_smoothing: 10.0
+lambda: 13.5
+
+# Limits:
+omega_max_xy: 10.0
+omega_max_z: 2.0
+rpm_min: 3200
+rpm_max: 21400
+
+# Simulation:
+img_height: 720
+img_width: 1280
+cam_f_x: 924
+cam_f_y: 924
+quad_dim_x: 0.35
+quad_dim_y: 0.35
+quad_dim_z: 0.215
+drag_x: 0.28
+drag_y: 0.35
+drag_z: 0.7
+lookahead_distance: 13.0
+
+# Camera topic (don't forget to change this if changing the UAV name!):
+camera_topic: "/uav56/front_rgbd/aligned_depth_to_color/image_raw"
+

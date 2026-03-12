@@ -1,0 +1,12 @@
+# Build files
+build/
+
+# IDE Stuff
+.vscode/
+.idea/
+
+# Python environments & caches
+__pycache__/
+*.pyc
+.venv/
+venv/

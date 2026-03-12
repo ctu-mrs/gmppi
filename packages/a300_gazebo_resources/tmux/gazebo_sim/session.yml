@@ -1,0 +1,52 @@
+# do not modify these
+root: ./
+name: simulation
+socket_name: mrs
+attach: false
+tmux_options: -f /etc/ctu-mrs/tmux.conf
+# ----------------------------------------
+pre_window: export UAV_NAME=uav56; export RUN_TYPE=simulation; export UAV_TYPE=a300; export WORLD=forest
+startup_window: status
+windows:
+  - roscore:
+      layout: tiled
+      panes:
+        - roscore
+  - gazebo:
+      layout: tiled
+      panes:
+        - waitForRos; roslaunch mrs_uav_gazebo_simulation simulation.launch world_file:="$(rospack find a300_gazebo_resources)/worlds/$WORLD.world" spawner_config:=./config/spawner_config.yaml gui:=false
+        - waitForGazebo; rosservice call /mrs_drone_spawner/spawn "56 --$UAV_TYPE --enable-ground-truth --enable-realsense-front --enable-rangefinder"
+        - waitForControl; gz camera -c gzclient_camera -f $UAV_NAME; history -s gz camera -c gzclient_camera -f $UAV_NAME
+  - status:
+      layout: tiled
+      panes:
+        - waitForHw; roslaunch mrs_uav_status status.launch
+  - hw_api:
+      layout: tiled
+      panes:
+        - waitForTime; roslaunch mrs_uav_px4_api api.launch
+  - core:
+      layout: tiled
+      panes:
+        - waitForHw; roslaunch mrs_uav_core core.launch
+          platform_config:=`rospack find a300_gazebo_resources`/config/mrs_uav_system/$UAV_TYPE.yaml
+          custom_config:=./config/custom_config.yaml
+          world_config:=./config/world_config.yaml
+          network_config:=./config/network_config.yaml
+  - takeoff:
+      layout: tiled
+      panes:
+        - waitForHw; roslaunch mrs_uav_autostart automatic_start.launch && sleep 2 && rosservice call /uav56/control_manager/switch_controller GMPPIController
+        - 'waitForControl; sleep 1; rosservice call /$UAV_NAME/hw_api/arming 1; sleep 2; rosservice call /$UAV_NAME/hw_api/offboard'
+  - goto:
+      layout: tiled
+      panes:
+        - 'history -s ./fly_to.py 0.0 0.0 2.0'
+  - rviz:
+      layout: tiled
+      panes:
+        - waitForControl; roslaunch gmppi_controller rviz.launch
+        - waitForControl; export UAV_TYPE=x500; roslaunch mrs_rviz_plugins load_robot.launch
+        - waitForTime; waitForControl; roslaunch mrs_rviz_plugins rviz_interface.launch
+        - waitForControl; roslaunch a300_gazebo_resources rviz_tree_republisher.launch world_file:=`rospack find a300_gazebo_resources`/worlds/$WORLD.world

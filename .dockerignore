@@ -1,0 +1,16 @@
+# Git history
+.git/
+.gitignore
+
+# Python environments & caches
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# IDE configurations
+.vscode/
+.idea/
+
+# Build stuff
+build/

@@ -1,0 +1,56 @@
+#
+## DEFINITION OF THE ARENA
+#
+
+world_origin:
+
+  units: "LATLON" # {"UTM, "LATLON"}
+
+  origin_x: 47.397743
+  origin_y: 8.545594
+
+safety_area:
+
+  enabled: true
+
+  horizontal:
+
+    # the frame of reference in which the points are expressed
+    frame_name: "world_origin"
+
+    # convex polygon CCW
+    points: [
+      -100, -100,
+      100,  -100,
+      100,  100,
+      -100, 100
+    ]
+
+  vertical:
+
+    # the frame of reference in which the max&min z is expressed
+    frame_name: "world_origin"
+
+    max_z: 100.0
+    min_z: 0.2
+
+  # polygon_obstacles:
+  #   # loaded as a vector of matrices
+  #   # each matrix has polygon vertices in columns
+  #   # [[M1], [M2]]
+  #   enabled: true
+  #   data: [8.6, 18.61, 20.35, 6.82, -3.14, 10.7,
+  #          -22.5, -22.71, 1.02, 17.68, 11.1, -4.1]
+  #   rows: 2 # each matrix has two rows
+  #   cols: [6] # nums of cols of each matrix
+
+  # point_obstacles:
+  #   # loaded as a vector of matrices
+  #   # x, y, radius
+  #   enabled: true
+  #   # [x1, y1, radisu1, height1,
+  #   #  x2, y2, radius2, height2]
+  #   data: [-5.0, -5.0, 2, 2,
+  #          -10.0, -10.0, 4, 2]
+  #   rows: 1 # each matrix has a single row
+  #   cols: [4, 4] # nums of cols of each matrix
