@@ -37,6 +37,10 @@ If you use this work in your research to build on it, or for comparison, or if y
 
 [![Video Demo](.misc/gmppi-ytb-thumbnail.png)](https://youtu.be/HEo4MQNX6xc?si=cxWlYuL3HKGSVCiY)
 
+> **Simulation Environment:** The simulation experiments presented in the video were conducted using the
+> [MRS UAV FlightForge Simulator](https://github.com/ctu-mrs/mrs_uav_flightforge_simulator), a high-fidelity Unreal Engine–based simulator developed by the Multi-Robot Systems (MRS) group at CTU.
+
+
 ## Installation and Usage
 
 For installation instructions, please choose the guide that best suits your setup from the `installation` folder:
