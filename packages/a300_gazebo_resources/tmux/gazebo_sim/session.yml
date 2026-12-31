@@ -16,7 +16,7 @@ windows:
       layout: tiled
       panes:
         - waitForRos; roslaunch mrs_uav_gazebo_simulation simulation.launch world_file:="$(rospack find a300_gazebo_resources)/worlds/$WORLD.world" spawner_config:=./config/spawner_config.yaml gui:=false
-        - waitForGazebo; rosservice call /mrs_drone_spawner/spawn "56 --$UAV_TYPE --enable-ground-truth --enable-realsense-front --enable-rangefinder"
+        - waitForGazebo; rosservice call /mrs_drone_spawner/spawn "56 --$UAV_TYPE --enable-ground-truth topic_name:=ground_truth frame_name:=world update_rate:=150 --enable-realsense-front --enable-rangefinder"
         - waitForControl; gz camera -c gzclient_camera -f $UAV_NAME; history -s gz camera -c gzclient_camera -f $UAV_NAME
   - status:
       layout: tiled
