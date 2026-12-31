@@ -352,24 +352,36 @@ GMPPIController::ControlOutput GMPPIController::updateActive(const mrs_msgs::Uav
 
   /* Determining average speed in order to control lookahead distance ------ */
 
-  auto               velocities = tracker_command.full_state_prediction.velocity;
-  std::vector<float> speeds;
-  speeds.reserve(velocities.size());
-  for (const auto &v : velocities)
-    speeds.push_back(std::sqrt(v.x * v.x + v.y * v.y + v.z * v.z));
+  const auto &velocities = tracker_command.full_state_prediction.velocity;
 
-  // Indicate high speed.
-  if (speeds[0] > 9.8) {
-    ROS_WARN_STREAM("Speed is " << speeds[0]);
+  float avg_speed;
+
+  if (velocities.empty()) {
+
+    ROS_WARN_THROTTLE(1.0, "[GMPPIController]: the tracker command carries no full state prediction, using the maximum speed for the lookahead distance");
+
+    avg_speed = 10.0f;
+
+  } else {
+
+    std::vector<float> speeds;
+    speeds.reserve(velocities.size());
+    for (const auto &v : velocities)
+      speeds.push_back(std::sqrt(v.x * v.x + v.y * v.y + v.z * v.z));
+
+    // Indicate high speed.
+    if (speeds[0] > 9.8) {
+      ROS_WARN_STREAM("Speed is " << speeds[0]);
+    }
+
+    avg_speed = std::accumulate(speeds.begin(), speeds.end(), 0.0f) / speeds.size();
+
+    if (isnan(avg_speed))
+      ROS_WARN("Average speed is NaN, setting to 10.0m/s to minimize lookahead "
+               "distance and promote stability.");
+
+    avg_speed = isnan(avg_speed) ? 10.0f : std::clamp(avg_speed, 1.0f, 10.0f);
   }
-
-  float avg_speed = std::accumulate(speeds.begin(), speeds.end(), 0.0f) / speeds.size();
-
-  if (isnan(avg_speed))
-    ROS_WARN("Average speed is NaN, setting to 10.0m/s to minimize lookahead "
-             "distance and promote stability.");
-
-  avg_speed = isnan(avg_speed) ? 10.0f : std::clamp(avg_speed, 1.0f, 10.0f);
 
   /* Determining array of timestep sizes ----------------------------------- */
 
@@ -686,9 +698,19 @@ void GMPPIController::hover(const geometry_msgs::Point &p) {
 void GMPPIController::update_reference_trajectory(const mrs_msgs::MpcPredictionFullState &predicted_trajectory, Eigen::Tensor<int, 1, RM> n_sequence) {
   auto reference_trajectory = _cuda_reference_states();
 
-  // Ensure that `predicted_trajectory` is not empty
-  if (predicted_trajectory.stamps.size() == 0) {
-    ROS_WARN("[GMPPIController]: Trajectory predicted by MPC is empty!");
+  // Ensure that `predicted_trajectory` is not empty. Every array indexed below
+  // is checked, not just `stamps`, so that a malformed message cannot make us
+  // read out of bounds.
+  const size_t n_samples = predicted_trajectory.stamps.size();
+
+  const bool trajectory_usable = n_samples > 0 && predicted_trajectory.position.size() >= n_samples && predicted_trajectory.velocity.size() >= n_samples &&
+                                 predicted_trajectory.acceleration.size() >= n_samples && predicted_trajectory.jerk.size() >= n_samples &&
+                                 predicted_trajectory.heading.size() >= n_samples && predicted_trajectory.heading_rate.size() >= n_samples &&
+                                 (!(predicted_trajectory.use_orientation && predicted_trajectory.use_attitude_rate) ||
+                                  (predicted_trajectory.orientation.size() >= n_samples && predicted_trajectory.attitude_rate.size() >= n_samples));
+
+  if (!trajectory_usable) {
+    ROS_WARN("[GMPPIController]: Trajectory predicted by MPC is empty or incomplete!");
     ROS_DEBUG_STREAM("[GMPPIController]: uav_state_\n" << uav_state_);
     ROS_DEBUG_STREAM("[GMPPIController]: predicted_trajectory\n" << predicted_trajectory);
 

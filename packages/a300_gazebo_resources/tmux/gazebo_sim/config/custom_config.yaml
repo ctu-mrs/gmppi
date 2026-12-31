@@ -24,7 +24,7 @@ mrs_uav_managers:
         tracker: "LandoffTracker"
 
       after_takeoff:
-        controller: "MpcController" # Starting it here crashes the core, done after takeoff with a sleep instead.
+        controller: "GMPPIController"
         tracker: "MpcTracker"
 
   control_manager:
